@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>krishna tayal — Freelance Designer &amp; Developer</title>
+  <meta name="description" content="Portfolio of Krishna Tayal — Freelance web designer, developer, and student based in Vadodara, India." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Space Grotesk (Neo-Grotesque Display), Plus Jakarta Sans (Body), Instrument Serif (Editorial Italic), JetBrains Mono (Indices) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bone: '#F6F5F1',
+            stone: '#ECEAE3',
+            ink: '#111111',
+            muted: '#5E5C56',
+            hairline: '#DCD9D0',
+            coral: '#FF4D2D',
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Editorial Styling */
+    body {
+      background-color: #F6F5F1;
+      color: #111111;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Hero Centerpiece Tagline Typography (Aashish Thakuri Scale & Tight Tracking) */
+    .hero-tagline-display {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.045em;
+      font-size: clamp(3.1rem, 11.2vw, 10.5rem);
+    }
+
+    /* Oversized Lowercase Brand Signature */
+    .brand-signature-massive {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      line-height: 0.88;
+      letter-spacing: -0.05em;
+      font-size: clamp(3.2rem, 12.5vw, 12rem);
+    }
+
+    /* Signature Dual-Rolling Text Pill Button (like ViewProject / SENDMAIL) */
+    .roll-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.2s ease;
+    }
+
+    .roll-btn:active {
+      transform: scale(0.97);
+    }
+
+    .roll-track {
+      display: flex;
+      flex-direction: column;
+      height: 1.35em;
+      line-height: 1.35em;
+      overflow: hidden;
+    }
+
+    .roll-track span {
+      display: block;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .roll-btn:hover .roll-track span {
+      transform: translateY(-100%);
+    }
+
+    /* Kinetic Marquee */
+    @keyframes marqueeLeft {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    @keyframes marqueeRight {
+      0% {
+        transform: translate3d(-50%, 0, 0);
+      }
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .marquee-track-left {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 28s linear infinite;
+    }
+
+    .marquee-track-right {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 32s linear infinite;
+    }
+
+    .marquee-container:hover .marquee-track-left,
+    .marquee-container:hover .marquee-track-right {
+      animation-play-state: paused;
+    }
+
+    /* Outlined Display Text for Second Marquee Row */
+    .text-outline-ink {
+      color: transparent;
+      -webkit-text-stroke: 1.25px #111111;
+    }
+
+    /* Floating Cursor Pill over Project Cards */
+    #floating-cursor {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 60;
+      transform: translate(-50%, -50%) scale(0.75);
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #floating-cursor.visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Smooth Fade-Up Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-bone text-ink antialiased selection:bg-ink selection:text-bone">
+
+  <!-- Custom Floating Cursor Pill -->
+  <div id="floating-cursor" class="hidden md:flex items-center gap-2 bg-ink text-bone px-4 py-2 rounded-full text-xs font-mono tracking-wider shadow-2xl border border-white/15">
+    <span>View Project</span>
+    <span class="text-coral">↗</span>
+  </div>
+
+  <!-- ==================== MINIMAL TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-bone/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Signature Lowercase Split Name (like "aashish / thakuri") -->
+      <a href="#top" class="flex items-baseline gap-1.5 font-display font-bold text-lg sm:text-xl tracking-tighter lowercase hover:opacity-75 transition-opacity">
+        <span id="header-first-name">krishna</span>
+        <span class="text-muted font-normal">/</span>
+        <span id="header-last-name" class="text-muted font-medium">tayal</span>
+      </a>
+
+      <!-- Center Desktop Links (matching "About Works Services Connect") -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+        <a href="#about" class="hover:text-ink transition-colors">About</a>
+        <a href="#works" class="hover:text-ink transition-colors">Works</a>
+        <a href="#services" class="hover:text-ink transition-colors">Services</a>
+        <a href="#connect" class="hover:text-ink transition-colors">Connect</a>
+      </nav>
+
+      <!-- Right Controls: Edit Portfolio + Fullscreen Menu Trigger -->
+      <div class="flex items-center gap-2.5">
+        <button
+          id="open-cms-btn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-full border border-hairline bg-stone/80 hover:bg-ink hover:text-bone hover:border-ink font-mono text-[11px] uppercase tracking-wider transition-colors flex items-center gap-1.5"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+          <span>Edit Portfolio</span>
+        </button>
+
+        <button
+          id="open-fullscreen-menu"
+          type="button"
+          aria-label="Open Navigation Overlay"
+          class="px-3.5 py-1.5 rounded-full border border-hairline hover:border-ink font-mono text-[11px] uppercase tracking-widest transition-colors"
+        >
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== FULLSCREEN ESC OVERLAY MENU (Aashish Thakuri Signature) ==================== -->
+  <div id="fullscreen-menu" class="fixed inset-0 z-50 hidden bg-ink text-bone flex-col justify-between p-6 sm:p-10">
+    <div class="max-w-[1380px] w-full mx-auto flex items-center justify-between">
+      <span class="font-display font-bold text-xl tracking-tighter lowercase">
+        <span id="overlay-first-name">krishna</span> <span class="text-bone/40">/</span> <span id="overlay-last-name" class="text-bone/60">tayal</span>
+      </span>
+
+      <button
+        id="close-fullscreen-menu"
+        type="button"
+        class="px-4 py-1.5 rounded-full border border-white/25 hover:bg-bone hover:text-ink font-mono text-xs uppercase tracking-widest transition-colors"
+      >
+        ESC
+      </button>
+    </div>
+
+    <nav class="max-w-[1380px] w-full mx-auto my-auto py-8 space-y-3 sm:space-y-4">
+      <a href="#about" class="overlay-nav-link group flex items-baseline gap-5 font-display font-bold text-4xl sm:text-7xl tracking-tight hover:text-coral transition-colors">
+        <span class="font-mono text-xs sm:text-sm text-bone/40 group-hover:text-coral">01</span>
+        <span>About</span>
+      </a>
+      <a href="#works" class="overlay-nav-link group flex items-baseline gap-5 font-display font-bold text-4xl sm:text-7xl tracking-tight hover:text-coral transition-colors">
+        <span class="font-mono text-xs sm:text-sm text-bone/40 group-hover:text-coral">02</span>
+        <span>Works</span>
+      </a>
+      <a href="#services" class="overlay-nav-link group flex items-baseline gap-5 font-display font-bold text-4xl sm:text-7xl tracking-tight hover:text-coral transition-colors">
+        <span class="font-mono text-xs sm:text-sm text-bone/40 group-hover:text-coral">03</span>
+        <span>Services</span>
+      </a>
+      <a href="#connect" class="overlay-nav-link group flex items-baseline gap-5 font-display font-bold text-4xl sm:text-7xl tracking-tight hover:text-coral transition-colors">
+        <span class="font-mono text-xs sm:text-sm text-bone/40 group-hover:text-coral">04</span>
+        <span>Connect</span>
+      </a>
+    </nav>
+
+    <div class="max-w-[1380px] w-full mx-auto pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-bone/60">
+      <span id="overlay-location">VADODARA, GUJARAT · INDIA</span>
+      <span id="overlay-email">tayalkrishna2006@gmail.com</span>
+      <button type="button" id="overlay-edit-btn" class="text-coral hover:underline uppercase tracking-widest">
+        Update Portfolio Details ↗
+      </button>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section class="pt-10 sm:pt-16 pb-12 sm:pb-20 border-b border-hairline">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-8">
+        <!-- Top Micro Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8 sm:mb-12 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-muted">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+            <span id="hero-availability">AVAILABLE FOR FREELANCE · VADODARA, IN</span>
+          </div>
+          <span id="hero-identity-pill">KRISHNA TAYAL · STUDENT &amp; FREELANCE DEVELOPER</span>
+        </div>
+
+        <!-- Giant Two-Line Editorial Tagline Centerpiece (Replacing Big Name as requested) -->
+        <div class="py-2 sm:py-6">
+          <h1 class="hero-tagline-display lowercase select-none text-ink">
+            <span id="hero-line-1" class="block">websites</span>
+            <span id="hero-line-2" class="block sm:pl-[10vw]">that convert<span class="text-coral">.</span></span>
+          </h1>
+        </div>
+
+        <!-- Aashish Thakuri Signature 3-Column Hero Sub-Bar -->
+        <div class="mt-10 sm:mt-16 pt-6 border-t border-hairline grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+          <!-- Left: Dual Tagline Block ("DESIGN & CODE" / "GOOD TASTE, BAD SLEEP.") -->
+          <div class="md:col-span-5 space-y-1">
+            <p id="hero-discipline" class="font-mono text-xs uppercase tracking-widest text-muted">
+              DESIGN &amp; CODE
+            </p>
+            <p id="hero-motto" class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight text-ink">
+              GOOD TASTE, SHARP EXECUTION.
+            </p>
+          </div>
+
+          <!-- Center: Short Positioning Note -->
+          <div class="md:col-span-4">
+            <p id="hero-subcopy" class="text-sm text-muted leading-relaxed">
+              Krishna Tayal — crafting thoughtful, high-converting websites and digital systems for clinics, resorts &amp; ambitious brands.
+            </p>
+          </div>
+
+          <!-- Right: Signature "MEET KRISHNA ↓" Rolling Button -->
+          <div class="md:col-span-3 flex md:justify-end">
+            <a
+              href="#about"
+              class="roll-btn px-6 py-3.5 rounded-full bg-ink text-bone hover:bg-coral font-mono text-xs font-semibold uppercase tracking-widest"
+            >
+              <span class="roll-track">
+                <span id="hero-cta-primary">MEET KRISHNA ↓</span>
+                <span id="hero-cta-secondary">SCROLL TO STORY ↓</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. EDITORIAL ABOUT SECTION ==================== -->
+    <section id="about" class="py-16 sm:py-28 border-b border-hairline">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-8">
+        <!-- Micro Brand Kicker -->
+        <div class="flex items-center justify-between mb-10 sm:mb-14 font-mono text-xs uppercase tracking-widest text-muted">
+          <span>krishna / tayal</span>
+          <span id="about-city-tag">BASED IN VADODARA, INDIA</span>
+        </div>
+
+        <!-- Asymmetric Editorial Bio + Visual Cards (Exact Aashish Thakuri Rhythm) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Left 7 Columns: Editorial Greeting & Copy -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <h2 id="about-heading" class="font-display font-bold text-4xl sm:text-6xl tracking-tight leading-[1.04]">
+              Hello, I'm Krishna.
+            </h2>
+
+            <p id="about-para-1" class="text-xl sm:text-2xl font-medium text-ink leading-snug">
+              A freelance designer &amp; developer and student with 1 year of experience, bringing thoughtful design and practical code together.
+            </p>
+
+            <p id="about-para-2" class="text-base sm:text-lg text-muted leading-relaxed">
+              I build distinctive websites that balance beauty with function. Personal, intuitive experiences shaped around your brand and worth remembering.
+            </p>
+
+            <p id="about-para-3" class="text-base sm:text-lg text-muted leading-relaxed">
+              Currently based in Vadodara, I help clinics, resorts, restaurants, and local brands make their mark online—turning ideas into fast, modern websites people actually use.
+            </p>
+
+            <!-- Editorial Quote Card (like Aashish's typewriter quote) -->
+            <div class="pt-4">
+              <div class="p-6 sm:p-8 rounded-3xl bg-stone border border-hairline space-y-3">
+                <p id="about-quote" class="font-serif italic text-2xl sm:text-3xl text-ink leading-snug">
+                  “Remember, every great brand online starts with clear design embedded in clean code.”
+                </p>
+                <p class="font-mono text-[11px] uppercase tracking-widest text-muted">
+                  — KRISHNA TAYAL · FREELANCE STUDIO NOTE
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Columns: Staggered Visual Artifacts & Studio Snapshot -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <!-- Artifact 1: Minimal Illustrated Craft Card -->
+            <div class="rounded-3xl bg-stone border border-hairline p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-muted">
+                <span>CRAFT &amp; DISCIPLINE</span>
+                <span>01 YR EXP</span>
+              </div>
+
+              <!-- Clean Inline SVG Editorial Illustration (Minimal Browser + Pen Tool) -->
+              <div class="py-4 flex items-center justify-center">
+                <svg viewBox="0 0 280 150" class="w-full max-w-[260px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Editorial design and code illustration">
+                  <rect x="16" y="14" width="248" height="122" rx="16" fill="#F6F5F1" stroke="#111111" stroke-width="2"/>
+                  <line x1="16" y1="38" x2="264" y2="38" stroke="#111111" stroke-width="1.5"/>
+                  <circle cx="32" cy="26" r="3.5" fill="#FF4D2D"/>
+                  <circle cx="44" cy="26" r="3.5" fill="#111111"/>
+                  <circle cx="56" cy="26" r="3.5" fill="#DCD9D0"/>
+                  <rect x="34" y="54" width="96" height="62" rx="10" fill="#111111"/>
+                  <path d="M56 85L74 68L92 85L74 102L56 85Z" stroke="#FF4D2D" stroke-width="2.5"/>
+                  <circle cx="74" cy="85" r="4" fill="#F6F5F1"/>
+                  <rect x="144" y="56" width="98" height="10" rx="5" fill="#111111"/>
+                  <rect x="144" y="75" width="76" height="8" rx="4" fill="#5E5C56"/>
+                  <rect x="144" y="91" width="88" height="8" rx="4" fill="#DCD9D0"/>
+                  <rect x="144" y="106" width="52" height="12" rx="6" fill="#FF4D2D"/>
+                </svg>
+              </div>
+
+              <div class="flex items-center justify-between pt-4 border-t border-hairline font-mono text-xs">
+                <span class="text-muted">FOCUS</span>
+                <span class="font-semibold text-ink">Design · Code · Growth</span>
+              </div>
+            </div>
+
+            <!-- Artifact 2: Portrait / Studio Identity Card -->
+            <div class="rounded-3xl bg-ink text-bone overflow-hidden border border-hairline shadow-xl">
+              <!-- Editorial Portrait Frame (crops top/bottom screenshot bars cleanly) -->
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-stone group/portrait">
+                <img
+                  id="about-portrait-img"
+                  src="image_c2301f.jpg"
+                  alt="Krishna Tayal — Freelance Designer & Developer"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                  onload="if(!this.src.includes('placehold.co')){const b=document.getElementById('portrait-upload-prompt');if(b)b.classList.add('hidden');}"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/111111/F6F5F1?text=Krishna+Tayal';const b=document.getElementById('portrait-upload-prompt');if(b)b.classList.remove('hidden');"
+                />
+                <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent pointer-events-none"></div>
+                <div class="absolute top-4 left-4 right-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest">
+                  <span class="px-3 py-1 rounded-full bg-ink/75 text-bone backdrop-blur-md border border-white/15">
+                    VADODARA, GUJARAT
+                  </span>
+                  <span class="px-3 py-1 rounded-full bg-coral text-white font-semibold">
+                    CREATOR
+                  </span>
+                </div>
+
+                <!-- Quick Photo Loader Pill (visible when local image file is not yet attached in preview) -->
+                <label
+                  id="portrait-upload-prompt"
+                  class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-10 px-4 py-2 rounded-full bg-bone text-ink hover:bg-coral hover:text-white border border-hairline shadow-lg font-mono text-[11px] uppercase tracking-wider cursor-pointer transition-colors whitespace-nowrap"
+                >
+                  + Select Your Photo (image_c2301f.jpg)
+                  <input id="quick-portrait-input" type="file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+
+              <div class="p-6 sm:p-8 space-y-6">
+                <div class="space-y-2">
+                  <p id="about-card-name" class="font-display font-bold text-3xl sm:text-4xl tracking-tight">
+                    Krishna Tayal
+                  </p>
+                  <p class="text-sm text-bone/70">
+                    Student &amp; Independent Freelancer building websites, AI chatbots, and digital growth systems.
+                  </p>
+                </div>
+
+                <div id="about-metrics" class="grid grid-cols-2 gap-4 pt-5 border-t border-white/15"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature Dual Kinetic Marquee Strip (like "good company / SIDE B / PANEL/PRESS") -->
+      <div class="mt-16 sm:mt-24 border-y border-hairline py-6 space-y-3 marquee-container overflow-hidden bg-stone/50">
+        <div id="marquee-row-1" class="marquee-track-left flex items-center gap-10 font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight"></div>
+        <div id="marquee-row-2" class="marquee-track-right flex items-center gap-10 font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight text-outline-ink"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SELECTED WORK SECTION ==================== -->
+    <section id="works" class="py-16 sm:py-28 border-b border-hairline">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-8">
+        <!-- Exact Aashish Thakuri Section Header ("krishna / tayal" + "SELECTED WORK" + "WORKS 05") -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-20">
+          <div>
+            <span class="font-mono text-xs lowercase tracking-wider text-muted block mb-2">
+              krishna / tayal
+            </span>
+            <h2 class="font-display font-bold text-4xl sm:text-6xl uppercase tracking-tight">
+              SELECTED WORK
+            </h2>
+          </div>
+
+          <div class="inline-flex items-center gap-2.5 self-start sm:self-auto px-4 py-2 rounded-full border border-hairline bg-stone font-mono text-xs uppercase tracking-widest">
+            <span class="text-muted">WORKS</span>
+            <span id="works-counter" class="font-bold text-ink">05</span>
+          </div>
+        </div>
+
+        <!-- Editorial Project Showcase Stack -->
+        <div id="works-container" class="space-y-20 sm:space-y-28">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SERVICES SECTION ("What I can help with") ==================== -->
+    <section id="services" class="py-16 sm:py-28 border-b border-hairline">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16">
+          <div>
+            <span class="font-mono text-xs lowercase tracking-wider text-muted block mb-2">
+              krishna / tayal
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight">
+              What I can help with
+            </h2>
+          </div>
+          <p class="text-sm text-muted max-w-sm">
+            Click any service to view deliverables—from custom websites and AI chatbots to social media, graphics, ads, and Google presence.
+          </p>
+        </div>
+
+        <!-- Numbered Editorial List (01. to 11.) -->
+        <div id="services-container" class="divide-y divide-hairline border-y border-hairline">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CONNECT & FOOTER SECTION ==================== -->
+    <footer id="connect" class="pt-16 sm:pt-28 pb-12">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-8">
+        <!-- Top Connect Header (Mirroring Aashish's exact copy cadence) -->
+        <div class="pb-16 sm:pb-24 border-b border-hairline">
+          <div class="flex items-center gap-2 font-mono text-xs text-muted mb-6">
+            <span class="lowercase">krishna / tayal</span>
+            <span>·</span>
+            <span class="uppercase tracking-widest text-ink font-semibold">Connect</span>
+          </div>
+
+          <h2 class="font-display font-bold text-4xl sm:text-7xl tracking-tight leading-[1.02] max-w-5xl">
+            A good idea starts with a hello.<br />
+            Let's make something <span class="font-serif italic font-normal text-coral">worthy</span> for your brand.
+          </h2>
+
+          <p class="mt-6 text-base sm:text-xl text-muted max-w-2xl leading-relaxed">
+            You have the vision. I bring design and code to make it real. Tell me what you're building. Let's make it stand out.
+          </p>
+
+          <!-- Dual-Text Rolling Action Pills (SEND MAIL / CHAT WHATSAPP) -->
+          <div class="mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
+            <a
+              id="footer-send-mail"
+              href="mailto:tayalkrishna2006@gmail.com"
+              class="roll-btn px-8 py-4 rounded-full bg-ink text-bone hover:bg-coral font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest"
+            >
+              <span class="roll-track">
+                <span>SEND MAIL</span>
+                <span>SEND MAIL ↗</span>
+              </span>
+            </a>
+
+            <a
+              id="footer-chat-whatsapp"
+              href="https://wa.me/918384826488"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="roll-btn px-8 py-4 rounded-full bg-stone text-ink border border-hairline hover:bg-ink hover:text-bone hover:border-ink font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest"
+            >
+              <span class="roll-track">
+                <span>CHAT WHATSAPP</span>
+                <span>CHAT WHATSAPP ↗</span>
+              </span>
+            </a>
+
+            <button
+              id="copy-email-action"
+              type="button"
+              class="px-6 py-4 rounded-full border border-hairline hover:border-ink font-mono text-xs uppercase tracking-widest text-muted hover:text-ink transition-colors"
+            >
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <!-- Direct Contact Strip -->
+        <div class="py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 border-b border-hairline font-mono text-xs">
+          <div>
+            <span class="text-muted uppercase tracking-widest block mb-1">EMAIL</span>
+            <a id="contact-email-display" href="mailto:tayalkrishna2006@gmail.com" class="text-ink font-medium hover:text-coral transition-colors">
+              tayalkrishna2006@gmail.com
+            </a>
+          </div>
+          <div>
+            <span class="text-muted uppercase tracking-widest block mb-1">PHONE / WHATSAPP</span>
+            <a id="contact-phone-display" href="tel:+918384826488" class="text-ink font-medium hover:text-coral transition-colors">
+              +91 83848 26488
+            </a>
+          </div>
+          <div>
+            <span class="text-muted uppercase tracking-widest block mb-1">LOCATION</span>
+            <span id="contact-location-display" class="text-ink font-medium">Vadodara, Gujarat, India</span>
+          </div>
+        </div>
+
+        <!-- Massive Lowercase Signature Wordmark (like "aashish   thakuri" at bottom) -->
+        <div class="pt-10 pb-6 overflow-hidden">
+          <div class="brand-signature-massive lowercase select-none text-ink flex flex-wrap items-baseline justify-between gap-4">
+            <span id="bottom-first-name">krishna</span>
+            <span id="bottom-last-name" class="text-muted/45">tayal</span>
+          </div>
+        </div>
+
+        <!-- Copyright & Future Update Trigger -->
+        <div class="pt-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-muted">
+          <p>© <span id="year-now">2026</span> KRISHNA TAYAL · ALL RIGHTS RESERVED.</p>
+          <div class="flex items-center gap-6">
+            <button type="button" id="footer-cms-trigger" class="text-ink hover:text-coral underline underline-offset-4 transition-colors">
+              Update Site Details
+            </button>
+            <a href="#top" class="hover:text-ink transition-colors">Top ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== PROJECT CASE STUDY MODAL ==================== -->
+  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-3xl bg-bone text-ink border border-hairline shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-stone border-b border-hairline flex items-center justify-between">
+        <span id="case-modal-category" class="font-mono text-xs uppercase tracking-widest text-coral font-semibold">CASE STUDY</span>
+        <button id="case-modal-close" type="button" class="px-3.5 py-1 rounded-full bg-ink text-bone hover:bg-coral font-mono text-xs uppercase tracking-wider transition-colors">
+          ESC ✕
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 max-h-[82vh] overflow-y-auto">
+        <div id="case-modal-preview" class="rounded-2xl overflow-hidden border border-hairline"></div>
+
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 id="case-modal-title" class="font-display font-bold text-2xl sm:text-4xl tracking-tight"></h3>
+            <span id="case-modal-client" class="font-mono text-xs text-muted"></span>
+          </div>
+          <p id="case-modal-subtitle" class="text-base sm:text-lg font-medium text-ink/85"></p>
+        </div>
+
+        <p id="case-modal-summary" class="text-sm sm:text-base text-muted leading-relaxed"></p>
+
+        <div id="case-modal-tags" class="flex flex-wrap gap-2"></div>
+
+        <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+          <a
+            id="case-modal-visit"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3.5 rounded-full bg-ink text-bone hover:bg-coral font-mono text-xs font-semibold uppercase tracking-widest transition-colors"
+          >
+            Visit Live Site ↗
+          </a>
+          <a
+            id="case-modal-enquire"
+            href="#connect"
+            class="px-5 py-3.5 rounded-full border border-hairline bg-stone hover:bg-ink hover:text-bone font-mono text-xs uppercase tracking-widest transition-colors"
+          >
+            Start Similar Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BUILT-IN STUDIO CMS DRAWER (FOR EASY FUTURE UPDATES) ==================== -->
+  <div id="cms-drawer" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm justify-end">
+    <div class="w-full max-w-2xl bg-bone text-ink h-full flex flex-col border-l border-hairline shadow-2xl">
+      <div class="px-6 py-4 bg-ink text-bone flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-coral block">PORTFOLIO STUDIO CMS</span>
+          <h3 class="font-display font-bold text-lg">Edit Your Info &amp; Download Updated Site</h3>
+        </div>
+        <button id="close-cms-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-coral font-mono text-xs uppercase tracking-wider transition-colors">
+          Close ✕
+        </button>
+      </div>
+
+      <div class="px-6 py-3 bg-stone border-b border-hairline text-xs text-muted flex flex-wrap items-center justify-between gap-2">
+        <span>Update any text, project, or service below, then click <strong>Save Live</strong> or <strong>Download index.html</strong>.</span>
+        <button id="cms-reset-btn" type="button" class="font-mono text-[11px] text-coral underline hover:text-ink">
+          Reset Defaults
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-8">
+        <!-- Profile & Tagline -->
+        <div class="space-y-4">
+          <h4 class="font-mono text-xs uppercase tracking-widest text-coral font-semibold border-b border-hairline pb-2">
+            01. Tagline, Identity &amp; Contact
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-muted mb-1">First Name</label>
+              <input id="cms-firstName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-muted mb-1">Last Name</label>
+              <input id="cms-lastName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-mono text-[11px] uppercase text-muted mb-1">Hero Tagline Presets</label>
+              <select id="cms-tagline-preset" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm">
+                <option value="websites|that convert.">websites / that convert.</option>
+                <option value="bold sites|built to win.">bold sites / built to win.</option>
+                <option value="designing|digital flagships.">designing / digital flagships.</option>
+                <option value="sharp websites|real growth.">sharp websites / real growth.</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-muted mb-1">Hero Tagline Line 1</label>
+              <input id="cms-heroLine1" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-muted mb-1">Hero Tagline Line 2</label>
+              <input id="cms-heroLine2" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-mono text-[11px] uppercase text-muted mb-1">Hero Motto</label>
+              <input id="cms-motto" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-muted mb-1">Email</label>
+              <input id="cms-email" type="email" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-muted mb-1">Phone (with 91)</label>
+              <input id="cms-phoneRaw" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-mono text-[11px] uppercase text-muted mb-1">Location</label>
+              <input id="cms-location" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-mono text-[11px] uppercase text-muted mb-1">Portrait Photo (File Name, URL, or Upload)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="cms-portraitUrl" type="text" placeholder="image_c2301f.jpg or https://..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm" />
+                <label class="px-4 py-2.5 rounded-xl bg-stone border border-hairline hover:bg-ink hover:text-bone font-mono text-xs uppercase tracking-wider cursor-pointer text-center transition-colors">
+                  Choose Photo
+                  <input id="cms-portraitFile" type="file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-mono text-[11px] uppercase text-muted mb-1">About Lead Paragraph</label>
+              <textarea id="cms-aboutPara1" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-hairline pb-2">
+            <h4 class="font-mono text-xs uppercase tracking-widest text-coral font-semibold">
+              02. Selected Work Projects
+            </h4>
+            <button id="cms-add-project" type="button" class="px-3 py-1 rounded-full bg-ink text-bone hover:bg-coral font-mono text-[11px] uppercase tracking-wider transition-colors">
+              + Add Project
+            </button>
+          </div>
+          <div id="cms-projects-list" class="space-y-4"></div>
+        </div>
+
+        <!-- Services -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-hairline pb-2">
+            <h4 class="font-mono text-xs uppercase tracking-widest text-coral font-semibold">
+              03. Services List
+            </h4>
+            <button id="cms-add-service" type="button" class="px-3 py-1 rounded-full bg-ink text-bone hover:bg-coral font-mono text-[11px] uppercase tracking-wider transition-colors">
+              + Add Service
+            </button>
+          </div>
+          <div id="cms-services-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Direct GitHub Upload -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-hairline pb-2">
+            <h4 class="font-mono text-xs uppercase tracking-widest text-coral font-semibold">
+              04. Direct Push to GitHub
+            </h4>
+            <a
+              href="https://github.com/settings/tokens/new?scopes=repo&description=Portfolio+Deploy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-mono text-[11px] text-ink underline hover:text-coral"
+            >
+              Get GitHub Token ↗
+            </a>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border border-hairline space-y-3">
+            <p class="text-xs text-muted leading-relaxed">
+              Paste a GitHub Personal Access Token (with <code class="font-mono text-ink">repo</code> permission) to upload <code class="font-mono text-ink">index.html</code> and your portrait directly to your repository.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="sm:col-span-2">
+                <label class="block font-mono text-[10px] uppercase text-muted mb-1">Repository (owner/repo)</label>
+                <input id="cms-gh-repo" type="text" value="nonchalantuser/portfolio" class="w-full px-3 py-2 rounded-lg border border-hairline text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-muted mb-1">Branch</label>
+                <input id="cms-gh-branch" type="text" value="main" class="w-full px-3 py-2 rounded-lg border border-hairline text-xs font-mono" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-muted mb-1">GitHub Personal Access Token</label>
+              <input id="cms-gh-token" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" class="w-full px-3 py-2 rounded-lg border border-hairline text-xs font-mono" />
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 pb-1 border-t border-hairline">
+              <span id="cms-gh-photo-status" class="font-mono text-[11px] text-muted">Portrait file: not selected yet</span>
+              <label class="px-3 py-1.5 rounded-full bg-stone border border-hairline hover:bg-ink hover:text-bone font-mono text-[10px] uppercase tracking-wider cursor-pointer transition-colors">
+                Attach Photo File
+                <input id="cms-gh-portrait-input" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button id="cms-gh-push-btn" type="button" class="px-4 py-2.5 rounded-full bg-ink text-bone hover:bg-coral font-mono text-xs font-semibold uppercase tracking-wider transition-colors">
+                Push Directly to GitHub ↑
+              </button>
+              <span id="cms-gh-status" class="font-mono text-[11px] text-muted"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 bg-stone border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+        <button id="cms-save-btn" type="button" class="px-5 py-3 rounded-full bg-ink text-bone hover:bg-coral font-mono text-xs font-semibold uppercase tracking-widest transition-colors">
+          Save Live Changes
+        </button>
+        <button id="cms-export-btn" type="button" class="px-5 py-3 rounded-full bg-coral text-white hover:bg-ink font-mono text-xs font-semibold uppercase tracking-widest transition-colors">
+          Download index.html ↓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-300 bg-ink text-bone border border-white/15 px-5 py-3 rounded-full shadow-xl font-mono text-xs uppercase tracking-wider">
+    Saved!
+  </div>
+
+  <!-- ==================== PORTFOLIO DATA & INTERACTIVE SCRIPT ==================== -->
+  <script>
+    const DEFAULT_SITE_DATA = {
+      firstName: "Krishna",
+      lastName: "Tayal",
+      availability: "AVAILABLE FOR FREELANCE · VADODARA, IN",
+      identityPill: "KRISHNA TAYAL · STUDENT & FREELANCE DEVELOPER",
+      heroLine1: "websites",
+      heroLine2: "that convert.",
+      discipline: "DESIGN & CODE",
+      motto: "GOOD TASTE, SHARP EXECUTION.",
+      subcopy: "Krishna Tayal — crafting thoughtful, high-converting websites and digital systems for clinics, resorts & ambitious brands.",
+      location: "Vadodara, Gujarat, India",
+      email: "tayalkrishna2006@gmail.com",
+      phoneRaw: "918384826488",
+      portraitUrl: "image_c2301f.jpg",
+      aboutHeading: "Hello, I'm Krishna.",
+      aboutPara1: "A freelance designer & developer and student with 1 year of experience, bringing thoughtful design and practical code together.",
+      aboutPara2: "I build distinctive websites that balance beauty with function. Personal, intuitive experiences shaped around your brand and worth remembering.",
+      aboutPara3: "Currently based in Vadodara, I help clinics, resorts, restaurants, and local brands make their mark online—turning ideas into fast, modern websites people actually use.",
+      quote: "“Remember, every great brand online starts with clear design embedded in clean code.”",
+      metrics: [
+        { value: "1+ Yr", label: "Freelance Experience" },
+        { value: "05+", label: "Live Websites Built" },
+        { value: "11", label: "Digital Services" },
+        { value: "100%", label: "Responsive & Fast" }
+      ],
+      projects: [
+        {
+          id: "shree-interior-element",
+          title: "Shree Interior Element",
+          subtitle: "Complete interior building materials catalog & turnkey contracting showcase",
+          category: "B2B Corporate Website",
+          client: "Shree Interior Element",
+          year: "2026",
+          url: "https://shreeinteriorelement.com/",
+          styleKey: "interior",
+          tags: ["B2B Catalog", "Responsive UI", "Turnkey Contracting", "Lead Inquiry"],
+          summary: "A full-scale digital product catalog and corporate website for a Pan-India architectural materials supplier—featuring 8+ material categories, authorized brand certificates, client logos, and direct inquiry flows."
+        },
+        {
+          id: "maa-dental-clinic",
+          title: "Maa Dental Clinic",
+          subtitle: "Implantology & periodontal care website built around patient trust",
+          category: "Healthcare & Clinic Website",
+          client: "Dr. Mihir R. Patel",
+          year: "2026",
+          url: "https://maadentalclinic.com/",
+          styleKey: "dental",
+          tags: ["Healthcare UX", "WhatsApp Booking", "Doctor Credentials", "Local SEO"],
+          summary: "A warm, patient-first website for Maa Dental Clinic & Implant Center—highlighting 6000+ treated patients, verified BDS & MDS qualifications, painless treatments, clinic gallery, and instant WhatsApp booking."
+        },
+        {
+          id: "vedik-resort",
+          title: "Vedik Resort",
+          subtitle: "Luxury hospitality & serene nature stay booking showcase",
+          category: "Hospitality & Resort Website",
+          client: "Vedik Resort",
+          year: "2026",
+          url: "https://vedik-resort.vercel.app/",
+          styleKey: "resort",
+          tags: ["Hospitality Design", "Stay Showcase", "Responsive UI", "Vercel"],
+          summary: "An atmospheric resort website designed to showcase tranquil stays, curated guest amenities, event lawns, and effortless reservation inquiries across desktop and mobile."
+        },
+        {
+          id: "mama-miso-goa",
+          title: "Mama Miso Goa",
+          subtitle: "Bold culinary storytelling & coastal dining experience in Goa",
+          category: "Restaurant & Culinary Brand",
+          client: "Mama Miso Goa",
+          year: "2026",
+          url: "https://mamamisogoa.vercel.app/",
+          styleKey: "restaurant",
+          tags: ["Restaurant Brand", "Editorial Layout", "Menu Showcase", "Vercel"],
+          summary: "A vibrant, flavor-forward website capturing the coastal character of Mama Miso Goa—pairing expressive typography, signature dishes, and friction-free table inquiries."
+        },
+        {
+          id: "automat",
+          title: "Automat",
+          subtitle: "Modern automation & smart digital workflow web interface",
+          category: "SaaS & Web Platform",
+          client: "Automat",
+          year: "2026",
+          url: "https://automat-two.vercel.app/",
+          styleKey: "saas",
+          tags: ["Product UI", "Modern Front-End", "Clean Architecture", "Vercel"],
+          summary: "A crisp, high-contrast web application built for speed and clarity—presenting automated workflows, structured feature blocks, and intuitive user onboarding."
+        }
+      ],
+      services: [
+        {
+          title: "Web Design",
+          summary: "Thoughtful, brand-first UI/UX layouts crafted with strong typography, balanced spacing, and clear visual hierarchy.",
+          deliverables: ["Custom Wireframes", "Editorial Typography & Palette", "Mobile-First UI"]
+        },
+        {
+          title: "Web Development",
+          summary: "Fast, responsive, production-ready websites engineered with clean code, smooth animations, and reliable deployment.",
+          deliverables: ["Responsive Front-End Code", "Speed & Performance Tuning", "Domain & Hosting Setup"]
+        },
+        {
+          title: "Landing Pages",
+          summary: "High-converting single-page websites designed to turn ad clicks and local visitors into real WhatsApp and phone leads.",
+          deliverables: ["Conversion Copy Structure", "WhatsApp & Call CTAs", "SEO-Ready Semantic HTML"]
+        },
+        {
+          title: "Website Redesign",
+          summary: "Transforming outdated, slow, or cluttered sites into modern, credible digital experiences that earn instant customer trust.",
+          deliverables: ["UX & Visual Audit", "Complete Interface Refresh", "Mobile Responsiveness Upgrade"]
+        },
+        {
+          title: "Interactive Web Apps",
+          summary: "Custom product catalogs, booking flows, and tailored interactive interfaces built around your exact business workflow.",
+          deliverables: ["Interactive Catalogs", "Custom UI Components", "Self-Editable Configs"]
+        },
+        {
+          title: "AI Chatbot",
+          summary: "24/7 smart website and WhatsApp chatbots trained on your business info to answer FAQs, capture leads, and qualify inquiries automatically.",
+          deliverables: ["Custom Website AI Assistant", "Automated Lead Capture", "WhatsApp Handoff"]
+        },
+        {
+          title: "Social Media Management",
+          summary: "Consistent content planning, visual direction, and page management to keep your brand active and engaging across Instagram and Facebook.",
+          deliverables: ["Monthly Content Calendar", "Feed & Reel Direction", "Profile Optimization"]
+        },
+        {
+          title: "Graphic Designing (Posters & Banners)",
+          summary: "High-impact promotional posters, offer banners, social media creatives, and brand graphics designed for both screens and print.",
+          deliverables: ["Promotional Posters & Flyers", "Social & Web Banners", "Print-Ready Artwork"]
+        },
+        {
+          title: "Advertisement",
+          summary: "Targeted Meta (Instagram & Facebook) and Google ad campaigns built to generate real appointments, bookings, and local walk-ins.",
+          deliverables: ["Meta & Google Ad Setup", "High-Converting Ad Creatives", "Audience & Lead Tracking"]
+        },
+        {
+          title: "Email Follow-Ups",
+          summary: "Automated inquiry replies, welcome sequences, and client follow-up emails so no warm lead slips through the cracks.",
+          deliverables: ["Automated Follow-Up Flows", "Branded Email Templates", "Lead Nurturing Sequences"]
+        },
+        {
+          title: "Good Google Presence",
+          summary: "Google Business Profile optimization, local search visibility, and review growth so customers find your business first on Google Search & Maps.",
+          deliverables: ["Google Business Profile Setup", "Google Maps & Local SEO", "Review & Ranking Strategy"]
+        }
+      ]
+    };
+
+    const STORE_KEY = "krishna_tayal_aashish_v1";
+    let siteData = loadData();
+
+    function cloneDefaults() {
+      return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          return Object.assign(cloneDefaults(), JSON.parse(raw));
+        }
+      } catch (e) {
+        console.warn("Storage unavailable:", e);
+      }
+      return cloneDefaults();
+    }
+
+    function persistData() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(siteData));
+      } catch (e) {
+        console.warn("Could not save to storage:", e);
+      }
+    }
+
+    function esc(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function prettyPhone(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (digits.length === 12 && digits.startsWith("91")) {
+        return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+      }
+      if (digits.length === 10) {
+        return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`;
+      }
+      return raw || "+91 83848 26488";
+    }
+
+    function notify(msg) {
+      const el = document.getElementById("toast-banner");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("translate-y-16", "opacity-0");
+      el.classList.add("translate-y-0", "opacity-100");
+      clearTimeout(window.__toastId);
+      window.__toastId = setTimeout(() => {
+        el.classList.add("translate-y-16", "opacity-0");
+        el.classList.remove("translate-y-0", "opacity-100");
+      }, 2500);
+    }
+
+    /* Editorial Project Artwork Card (Mimicking Aashish Thakuri's Cutout/Wordmark Showcases) */
+    function buildProjectArtwork(proj, isModal) {
+      const hClass = isModal ? "h-56 sm:h-64" : "h-[320px] sm:h-[460px]";
+      const domain = (proj.url || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+      const palettes = {
+        interior: {
+          bg: "bg-[#EAE5DC]",
+          text: "text-[#1E1B18]",
+          accent: "#B45309",
+          tagBg: "bg-[#1E1B18] text-[#F6F5F1]",
+          kicker: "ARCHITECTURAL SURFACES · PAN-INDIA",
+          chips: ["Plywood & Laminates", "ACP & Solid Surfaces", "Turnkey Contracting"]
+        },
+        dental: {
+          bg: "bg-[#E2EFEA]",
+          text: "text-[#0F2E28]",
+          accent: "#0D9488",
+          tagBg: "bg-[#0F2E28] text-white",
+          kicker: "IMPLANTOLOGY & PERIODONTICS",
+          chips: ["6000+ Happy Patients", "Verified BDS & MDS", "WhatsApp Booking"]
+        },
+        resort: {
+          bg: "bg-[#E6EAE1]",
+          text: "text-[#1B2B1E]",
+          accent: "#4D7C0F",
+          tagBg: "bg-[#1B2B1E] text-[#F6F5F1]",
+          kicker: "NATURE RETREAT & LUXURY STAYS",
+          chips: ["Curated Suites", "Event Lawns", "Instant Stay Inquiry"]
+        },
+        restaurant: {
+          bg: "bg-[#F4E3DC]",
+          text: "text-[#3B1210]",
+          accent: "#DC2626",
+          tagBg: "bg-[#3B1210] text-[#FDE68A]",
+          kicker: "COASTAL CULINARY DESTINATION · GOA",
+          chips: ["Signature Menu", "Warm Hospitality", "Table Reservations"]
+        },
+        saas: {
+          bg: "bg-[#E3E6F3]",
+          text: "text-[#141836]",
+          accent: "#4F46E5",
+          tagBg: "bg-[#141836] text-white",
+          kicker: "SMART AUTOMATION WORKSPACE",
+          chips: ["Workflow Engine", "High-Speed UI", "Clean Architecture"]
+        }
+      };
+
+      const p = palettes[proj.styleKey] || palettes.saas;
+
+      return `
+        <div class="relative ${hClass} w-full ${p.bg} ${p.text} p-6 sm:p-10 flex flex-col justify-between overflow-hidden select-none">
+          <!-- Top Browser / Project Meta Strip -->
+          <div class="flex items-center justify-between gap-3 z-10">
+            <span class="px-3.5 py-1 rounded-full ${p.tagBg} font-mono text-[10px] sm:text-xs uppercase tracking-widest">
+              ${p.kicker}
+            </span>
+            <span class="px-3 py-1 rounded-full bg-white/75 backdrop-blur-sm border border-black/10 font-mono text-[10px] sm:text-xs text-black/75 truncate max-w-[190px] sm:max-w-xs">
+              ${esc(domain)}
+            </span>
+          </div>
+
+          <!-- Center Oversized Editorial Wordmark + Floating Mockup Cutout (Aashish Thakuri Signature) -->
+          <div class="relative my-auto py-4 z-10">
+            <div class="font-display font-bold text-4xl sm:text-7xl lg:text-8xl tracking-tighter leading-none opacity-90">
+              ${esc(proj.title)}
+            </div>
+
+            <!-- Floating Interactive UI Browser Card Overlapping Wordmark -->
+            <div class="mt-4 sm:mt-6 inline-flex flex-wrap items-center gap-2 sm:gap-3 bg-white/90 backdrop-blur-md border border-black/10 rounded-2xl px-4 py-3 shadow-lg">
+              ${p.chips
+                .map(
+                  (c) =>
+                    `<span class="px-2.5 py-1 rounded-full bg-black/5 font-mono text-[10px] sm:text-xs text-black/80">${esc(c)}</span>`
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <!-- Subtle Architectural Circle Accent -->
+          <div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full border border-black/10 pointer-events-none"></div>
+          <div class="absolute right-8 bottom-8 w-36 h-36 rounded-full opacity-20 pointer-events-none" style="background:${p.accent};"></div>
+
+          <!-- Bottom Bar -->
+          <div class="flex items-center justify-between z-10 font-mono text-[10px] sm:text-xs uppercase tracking-widest opacity-70">
+            <span>${esc(proj.category)}</span>
+            <span>${esc(proj.year || "2026")} · LIVE</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const d = siteData;
+
+      // Header & Overlay Name
+      const fLower = (d.firstName || "krishna").toLowerCase();
+      const lLower = (d.lastName || "tayal").toLowerCase();
+      document.getElementById("header-first-name").textContent = fLower;
+      document.getElementById("header-last-name").textContent = lLower;
+      document.getElementById("overlay-first-name").textContent = fLower;
+      document.getElementById("overlay-last-name").textContent = lLower;
+      document.getElementById("overlay-location").textContent = d.location.toUpperCase();
+      document.getElementById("overlay-email").textContent = d.email;
+
+      // Hero
+      document.getElementById("hero-availability").textContent = d.availability;
+      document.getElementById("hero-identity-pill").textContent = d.identityPill;
+      document.getElementById("hero-line-1").textContent = d.heroLine1 || "websites";
+
+      const l2 = d.heroLine2 || "that convert.";
+      const heroLine2El = document.getElementById("hero-line-2");
+      if (l2.endsWith(".")) {
+        heroLine2El.innerHTML = `${esc(l2.slice(0, -1))}<span class="text-coral">.</span>`;
+      } else {
+        heroLine2El.textContent = l2;
+      }
+
+      document.getElementById("hero-discipline").textContent = d.discipline;
+      document.getElementById("hero-motto").textContent = d.motto;
+      document.getElementById("hero-subcopy").textContent = d.subcopy;
+      document.getElementById("hero-cta-primary").textContent = `MEET ${(d.firstName || "KRISHNA").toUpperCase()} ↓`;
+
+      // About
+      document.getElementById("about-city-tag").textContent = `BASED IN ${d.location.toUpperCase()}`;
+      document.getElementById("about-heading").textContent = d.aboutHeading;
+      document.getElementById("about-card-name").textContent = `${d.firstName} ${d.lastName}`;
+      const portraitEl = document.getElementById("about-portrait-img");
+      if (portraitEl && d.portraitUrl) {
+        portraitEl.src = d.portraitUrl;
+      }
+      document.getElementById("about-para-1").textContent = d.aboutPara1;
+      document.getElementById("about-para-2").textContent = d.aboutPara2;
+      document.getElementById("about-para-3").textContent = d.aboutPara3;
+      document.getElementById("about-quote").textContent = d.quote;
+
+      document.getElementById("about-metrics").innerHTML = (d.metrics || [])
+        .map(
+          (m) => `
+          <div>
+            <p class="font-display font-bold text-2xl sm:text-3xl text-white">${esc(m.value)}</p>
+            <p class="font-mono text-[11px] text-bone/60 uppercase tracking-wider mt-0.5">${esc(m.label)}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      // Dual Marquee Rows
+      const titles = (d.projects || []).map((p) => p.title);
+      const looped = [...titles, ...titles, ...titles];
+      document.getElementById("marquee-row-1").innerHTML = looped
+        .map((t) => `<span class="inline-flex items-center gap-8"><span>${esc(t)}</span><span class="text-coral text-lg">●</span></span>`)
+        .join("");
+      document.getElementById("marquee-row-2").innerHTML = [...looped].reverse()
+        .map((t) => `<span class="inline-flex items-center gap-8"><span>${esc(t)}</span><span class="text-ink text-lg">✦</span></span>`)
+        .join("");
+
+      // Selected Work (Exact 3-Column Editorial Metadata Bar Below Large Visual Card)
+      document.getElementById("works-counter").textContent = String((d.projects || []).length).padStart(2, "0");
+      document.getElementById("works-container").innerHTML = (d.projects || [])
+        .map(
+          (proj, idx) => `
+          <article class="group space-y-6 sm:space-y-8 reveal">
+            <!-- Full-Width Rounded Editorial Visual Container -->
+            <div
+              onclick="openCaseModal(${idx})"
+              class="work-preview-card rounded-3xl overflow-hidden border border-hairline cursor-pointer transition-transform duration-500 group-hover:scale-[0.995]"
+            >
+              ${buildProjectArtwork(proj, false)}
+            </div>
+
+            <!-- 3-Column Metadata Row (Mirrors Aashish Thakuri's Title | Client+ViewProject | Summary layout) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-1">
+              <!-- Col 1: Title & Subtitle -->
+              <div class="lg:col-span-4 space-y-1.5">
+                <h3 class="font-display font-bold text-2xl sm:text-3xl tracking-tight group-hover:text-coral transition-colors">
+                  <button type="button" onclick="openCaseModal(${idx})" class="text-left">
+                    ${esc(proj.title)}
+                  </button>
+                </h3>
+                <p class="text-sm sm:text-base font-medium text-ink/85">
+                  ${esc(proj.subtitle)}
+                </p>
+              </div>
+
+              <!-- Col 2: Category, Client & Rolling "View Project" Button -->
+              <div class="lg:col-span-4 space-y-3">
+                <div class="font-mono text-xs text-muted space-y-0.5">
+                  <p>${esc(proj.category)}</p>
+                  <p>Client: <span class="text-ink font-medium">${esc(proj.client)}</span></p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href="${esc(proj.url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="roll-btn px-5 py-2.5 rounded-full bg-ink text-bone hover:bg-coral font-mono text-xs font-semibold uppercase tracking-wider"
+                  >
+                    <span class="roll-track">
+                      <span>View Project</span>
+                      <span>View Project ↗</span>
+                    </span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onclick="openCaseModal(${idx})"
+                    class="px-4 py-2.5 rounded-full border border-hairline bg-stone/70 hover:bg-ink hover:text-bone font-mono text-xs uppercase tracking-wider transition-colors"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+
+              <!-- Col 3: Editorial Description -->
+              <div class="lg:col-span-4">
+                <p class="text-sm text-muted leading-relaxed">
+                  ${esc(proj.summary)}
+                </p>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      // Numbered Services List (01. Web Design ... 11. Good Google Presence)
+      document.getElementById("services-container").innerHTML = (d.services || [])
+        .map((srv, idx) => {
+          const num = String(idx + 1).padStart(2, "0") + ".";
+          return `
+          <div class="py-5 sm:py-7">
+            <button
+              type="button"
+              onclick="toggleServiceItem(${idx})"
+              class="w-full text-left flex items-center justify-between gap-4 group"
+            >
+              <div class="flex items-baseline gap-4 sm:gap-8">
+                <span class="font-mono text-sm sm:text-lg text-muted group-hover:text-coral transition-colors shrink-0">${num}</span>
+                <span class="font-display font-bold text-2xl sm:text-5xl tracking-tight group-hover:translate-x-2 transition-transform duration-300">
+                  ${esc(srv.title)}
+                </span>
+              </div>
+              <span id="service-toggle-${idx}" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-full border border-hairline flex items-center justify-center font-mono text-sm group-hover:bg-ink group-hover:text-bone transition-colors">
+                +
+              </span>
+            </button>
+
+            <div id="service-body-${idx}" class="hidden pt-4 pl-0 sm:pl-16 pr-4 max-w-3xl space-y-4">
+              <p class="text-sm sm:text-base text-muted leading-relaxed">${esc(srv.summary)}</p>
+              <div class="flex flex-wrap gap-2">
+                ${(srv.deliverables || [])
+                  .map(
+                    (del) =>
+                      `<span class="px-3.5 py-1 rounded-full bg-stone border border-hairline font-mono text-xs text-ink">${esc(del)}</span>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </div>
+        `;
+        })
+        .join("");
+
+      // Footer & Contact
+      const digits = String(d.phoneRaw || "").replace(/\D/g, "");
+      const formattedPhone = prettyPhone(digits);
+      const waUrl = `https://wa.me/${digits}?text=${encodeURIComponent(
+        `Hi ${d.firstName}, I saw your portfolio and would like to work together.`
+      )}`;
+
+      document.getElementById("footer-send-mail").href = `mailto:${d.email}`;
+      document.getElementById("footer-chat-whatsapp").href = waUrl;
+
+      const emailLink = document.getElementById("contact-email-display");
+      emailLink.href = `mailto:${d.email}`;
+      emailLink.textContent = d.email;
+
+      const phoneLink = document.getElementById("contact-phone-display");
+      phoneLink.href = `tel:+${digits}`;
+      phoneLink.textContent = formattedPhone;
+
+      document.getElementById("contact-location-display").textContent = d.location;
+      document.getElementById("bottom-first-name").textContent = fLower;
+      document.getElementById("bottom-last-name").textContent = lLower;
+      document.getElementById("year-now").textContent = new Date().getFullYear();
+
+      attachFloatingCursor();
+      observeReveals();
+    }
+
+    window.toggleServiceItem = function (idx) {
+      const body = document.getElementById(`service-body-${idx}`);
+      const icon = document.getElementById(`service-toggle-${idx}`);
+      if (!body || !icon) return;
+      const isClosed = body.classList.contains("hidden");
+      body.classList.toggle("hidden");
+      icon.textContent = isClosed ? "−" : "+";
+    };
+
+    /* Case Study Modal */
+    window.openCaseModal = function (idx) {
+      const proj = siteData.projects[idx];
+      if (!proj) return;
+      document.getElementById("case-modal-category").textContent = proj.category;
+      document.getElementById("case-modal-preview").innerHTML = buildProjectArtwork(proj, true);
+      document.getElementById("case-modal-title").textContent = proj.title;
+      document.getElementById("case-modal-client").textContent = `Client: ${proj.client}`;
+      document.getElementById("case-modal-subtitle").textContent = proj.subtitle;
+      document.getElementById("case-modal-summary").textContent = proj.summary;
+      document.getElementById("case-modal-visit").href = proj.url;
+      document.getElementById("case-modal-tags").innerHTML = (proj.tags || [])
+        .map(
+          (t) =>
+            `<span class="px-3 py-1 rounded-full bg-stone border border-hairline font-mono text-xs text-ink">${esc(t)}</span>`
+        )
+        .join("");
+
+      const modal = document.getElementById("case-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    };
+
+    function closeCaseModal() {
+      const modal = document.getElementById("case-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("case-modal-close").addEventListener("click", closeCaseModal);
+    document.getElementById("case-modal-enquire").addEventListener("click", closeCaseModal);
+    document.getElementById("case-modal").addEventListener("click", (e) => {
+      if (e.target.id === "case-modal") closeCaseModal();
+    });
+
+    /* Fullscreen ESC Overlay Menu */
+    const fsMenu = document.getElementById("fullscreen-menu");
+    function openFsMenu() {
+      fsMenu.classList.remove("hidden");
+      fsMenu.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+    function closeFsMenu() {
+      fsMenu.classList.add("hidden");
+      fsMenu.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("open-fullscreen-menu").addEventListener("click", openFsMenu);
+    document.getElementById("close-fullscreen-menu").addEventListener("click", closeFsMenu);
+    document.querySelectorAll(".overlay-nav-link").forEach((a) => {
+      a.addEventListener("click", closeFsMenu);
+    });
+    document.getElementById("overlay-edit-btn").addEventListener("click", () => {
+      closeFsMenu();
+      openCmsDrawer();
+    });
+
+    /* Floating Cursor Pill */
+    function attachFloatingCursor() {
+      const cursor = document.getElementById("floating-cursor");
+      document.querySelectorAll(".work-preview-card").forEach((card) => {
+        card.addEventListener("mouseenter", () => cursor.classList.add("visible"));
+        card.addEventListener("mouseleave", () => cursor.classList.remove("visible"));
+        card.addEventListener("mousemove", (e) => {
+          cursor.style.left = `${e.clientX}px`;
+          cursor.style.top = `${e.clientY}px`;
+        });
+      });
+    }
+
+    /* Copy Email (execCommand safe) */
+    document.getElementById("copy-email-action").addEventListener("click", () => {
+      const ta = document.createElement("textarea");
+      ta.value = siteData.email;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "absolute";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        notify(`Copied: ${siteData.email}`);
+      } catch (e) {
+        notify(siteData.email);
+      }
+      document.body.removeChild(ta);
+    });
+
+    /* Built-in Studio CMS Drawer */
+    const cmsDrawer = document.getElementById("cms-drawer");
+
+    function openCmsDrawer() {
+      document.getElementById("cms-firstName").value = siteData.firstName || "";
+      document.getElementById("cms-lastName").value = siteData.lastName || "";
+      document.getElementById("cms-heroLine1").value = siteData.heroLine1 || "";
+      document.getElementById("cms-heroLine2").value = siteData.heroLine2 || "";
+      document.getElementById("cms-motto").value = siteData.motto || "";
+      document.getElementById("cms-email").value = siteData.email || "";
+      document.getElementById("cms-phoneRaw").value = siteData.phoneRaw || "";
+      document.getElementById("cms-location").value = siteData.location || "";
+      document.getElementById("cms-portraitUrl").value = siteData.portraitUrl || "image_c2301f.jpg";
+      document.getElementById("cms-aboutPara1").value = siteData.aboutPara1 || "";
+
+      renderCmsProjects();
+      renderCmsServices();
+      cmsDrawer.classList.remove("hidden");
+      cmsDrawer.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCmsDrawer() {
+      cmsDrawer.classList.add("hidden");
+      cmsDrawer.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("open-cms-btn").addEventListener("click", openCmsDrawer);
+    document.getElementById("footer-cms-trigger").addEventListener("click", openCmsDrawer);
+    document.getElementById("close-cms-btn").addEventListener("click", closeCmsDrawer);
+    cmsDrawer.addEventListener("click", (e) => {
+      if (e.target.id === "cms-drawer") closeCmsDrawer();
+    });
+
+    document.getElementById("cms-tagline-preset").addEventListener("change", (e) => {
+      const [l1, l2] = e.target.value.split("|");
+      if (l1 && l2) {
+        document.getElementById("cms-heroLine1").value = l1;
+        document.getElementById("cms-heroLine2").value = l2;
+      }
+    });
+
+    function handlePortraitFileSelection(file) {
+      if (!file) return;
+      window.__selectedPortraitFile = file;
+      const previewUrl = URL.createObjectURL(file);
+      const urlInput = document.getElementById("cms-portraitUrl");
+      if (urlInput) urlInput.value = previewUrl;
+      const portraitEl = document.getElementById("about-portrait-img");
+      if (portraitEl) portraitEl.src = previewUrl;
+      const promptEl = document.getElementById("portrait-upload-prompt");
+      if (promptEl) promptEl.classList.add("hidden");
+      const ghPhotoStatus = document.getElementById("cms-gh-photo-status");
+      if (ghPhotoStatus) {
+        ghPhotoStatus.textContent = `✓ Ready to upload: ${file.name}`;
+        ghPhotoStatus.className = "font-mono text-[11px] text-emerald-700 font-semibold";
+      }
+      notify(`Loaded photo: ${file.name}`);
+    }
+
+    document.getElementById("cms-portraitFile").addEventListener("change", (e) => {
+      handlePortraitFileSelection(e.target.files && e.target.files[0]);
+    });
+
+    const quickPortraitInput = document.getElementById("quick-portrait-input");
+    if (quickPortraitInput) {
+      quickPortraitInput.addEventListener("change", (e) => {
+        handlePortraitFileSelection(e.target.files && e.target.files[0]);
+      });
+    }
+
+    const ghPortraitInput = document.getElementById("cms-gh-portrait-input");
+    if (ghPortraitInput) {
+      ghPortraitInput.addEventListener("change", (e) => {
+        handlePortraitFileSelection(e.target.files && e.target.files[0]);
+      });
+    }
+
+    function renderCmsProjects() {
+      document.getElementById("cms-projects-list").innerHTML = (siteData.projects || [])
+        .map(
+          (proj, idx) => `
+          <div class="p-4 rounded-2xl bg-white border border-hairline space-y-3" data-proj-idx="${idx}">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Project #${idx + 1}</span>
+              <button type="button" onclick="removeCmsProject(${idx})" class="font-mono text-[11px] text-red-600 hover:underline">Remove</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input data-field="title" type="text" value="${esc(proj.title)}" placeholder="Project Title" class="px-3 py-2 rounded-lg border border-hairline text-xs font-medium" />
+              <input data-field="client" type="text" value="${esc(proj.client)}" placeholder="Client Name" class="px-3 py-2 rounded-lg border border-hairline text-xs" />
+              <input data-field="category" type="text" value="${esc(proj.category)}" placeholder="Category" class="px-3 py-2 rounded-lg border border-hairline text-xs" />
+              <input data-field="url" type="text" value="${esc(proj.url)}" placeholder="Live URL (https://...)" class="px-3 py-2 rounded-lg border border-hairline text-xs" />
+            </div>
+            <input data-field="subtitle" type="text" value="${esc(proj.subtitle)}" placeholder="Short Tagline" class="w-full px-3 py-2 rounded-lg border border-hairline text-xs" />
+            <textarea data-field="summary" rows="2" placeholder="Project Description" class="w-full px-3 py-2 rounded-lg border border-hairline text-xs">${esc(proj.summary)}</textarea>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderCmsServices() {
+      document.getElementById("cms-services-list").innerHTML = (siteData.services || [])
+        .map(
+          (srv, idx) => `
+          <div class="p-3.5 rounded-2xl bg-white border border-hairline space-y-2.5" data-srv-idx="${idx}">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Service ${String(idx + 1).padStart(2, "0")}</span>
+              <button type="button" onclick="removeCmsService(${idx})" class="font-mono text-[11px] text-red-600 hover:underline">Remove</button>
+            </div>
+            <input data-field="title" type="text" value="${esc(srv.title)}" placeholder="Service Title" class="w-full px-3 py-2 rounded-lg border border-hairline text-xs font-medium" />
+            <textarea data-field="summary" rows="2" placeholder="Service Summary" class="w-full px-3 py-2 rounded-lg border border-hairline text-xs">${esc(srv.summary)}</textarea>
+            <input data-field="deliverables" type="text" value="${esc((srv.deliverables || []).join(", "))}" placeholder="Deliverables (comma separated)" class="w-full px-3 py-2 rounded-lg border border-hairline text-xs" />
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.removeCmsProject = function (idx) {
+      syncCmsFields();
+      siteData.projects.splice(idx, 1);
+      renderCmsProjects();
+    };
+
+    window.removeCmsService = function (idx) {
+      syncCmsFields();
+      siteData.services.splice(idx, 1);
+      renderCmsServices();
+    };
+
+    document.getElementById("cms-add-project").addEventListener("click", () => {
+      syncCmsFields();
+      siteData.projects.push({
+        id: "project-" + Date.now(),
+        title: "New Project",
+        subtitle: "Modern responsive website built for growth",
+        category: "Web Design & Development",
+        client: "Client Name",
+        year: String(new Date().getFullYear()),
+        url: "https://",
+        styleKey: "saas",
+        tags: ["Web Design", "Responsive UI"],
+        summary: "A custom-designed, fast-loading website tailored to the client's brand and conversion goals."
+      });
+      renderCmsProjects();
+    });
+
+    document.getElementById("cms-add-service").addEventListener("click", () => {
+      syncCmsFields();
+      siteData.services.push({
+        title: "New Service",
+        summary: "Tailored digital solution designed to help your business grow online.",
+        deliverables: ["Strategy", "Execution", "Support"]
+      });
+      renderCmsServices();
+    });
+
+    function syncCmsFields() {
+      siteData.firstName = document.getElementById("cms-firstName").value.trim() || "Krishna";
+      siteData.lastName = document.getElementById("cms-lastName").value.trim() || "Tayal";
+      siteData.heroLine1 = document.getElementById("cms-heroLine1").value.trim() || "websites";
+      siteData.heroLine2 = document.getElementById("cms-heroLine2").value.trim() || "that convert.";
+      siteData.motto = document.getElementById("cms-motto").value.trim() || siteData.motto;
+      siteData.email = document.getElementById("cms-email").value.trim() || siteData.email;
+      siteData.phoneRaw = document.getElementById("cms-phoneRaw").value.trim() || siteData.phoneRaw;
+      siteData.location = document.getElementById("cms-location").value.trim() || siteData.location;
+      siteData.portraitUrl = document.getElementById("cms-portraitUrl").value.trim() || "image_c2301f.jpg";
+      siteData.aboutPara1 = document.getElementById("cms-aboutPara1").value.trim() || siteData.aboutPara1;
+
+      const projCards = document.querySelectorAll("#cms-projects-list [data-proj-idx]");
+      projCards.forEach((card) => {
+        const idx = Number(card.getAttribute("data-proj-idx"));
+        if (!siteData.projects[idx]) return;
+        siteData.projects[idx].title = card.querySelector('[data-field="title"]').value.trim();
+        siteData.projects[idx].client = card.querySelector('[data-field="client"]').value.trim();
+        siteData.projects[idx].category = card.querySelector('[data-field="category"]').value.trim();
+        siteData.projects[idx].url = card.querySelector('[data-field="url"]').value.trim();
+        siteData.projects[idx].subtitle = card.querySelector('[data-field="subtitle"]').value.trim();
+        siteData.projects[idx].summary = card.querySelector('[data-field="summary"]').value.trim();
+      });
+
+      const srvCards = document.querySelectorAll("#cms-services-list [data-srv-idx]");
+      srvCards.forEach((card) => {
+        const idx = Number(card.getAttribute("data-srv-idx"));
+        if (!siteData.services[idx]) return;
+        siteData.services[idx].title = card.querySelector('[data-field="title"]').value.trim();
+        siteData.services[idx].summary = card.querySelector('[data-field="summary"]').value.trim();
+        const delRaw = card.querySelector('[data-field="deliverables"]').value;
+        siteData.services[idx].deliverables = delRaw
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+      });
+    }
+
+    document.getElementById("cms-save-btn").addEventListener("click", () => {
+      syncCmsFields();
+      persistData();
+      renderAll();
+      closeCmsDrawer();
+      notify("Portfolio updated live!");
+    });
+
+    document.getElementById("cms-reset-btn").addEventListener("click", () => {
+      localStorage.removeItem(STORE_KEY);
+      siteData = cloneDefaults();
+      renderAll();
+      openCmsDrawer();
+      notify("Reset to default portfolio!");
+    });
+
+    function buildExportHtml() {
+      syncCmsFields();
+      const exportData = JSON.parse(JSON.stringify(siteData));
+      if (exportData.portraitUrl && exportData.portraitUrl.startsWith("blob:")) {
+        exportData.portraitUrl = window.__selectedPortraitFile
+          ? window.__selectedPortraitFile.name
+          : "image_c2301f.jpg";
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      const cloneBody = clone.querySelector("body");
+      if (cloneBody) cloneBody.style.overflow = "";
+      const cloneCms = clone.querySelector("#cms-drawer");
+      if (cloneCms) {
+        cloneCms.classList.add("hidden");
+        cloneCms.classList.remove("flex");
+      }
+      const cloneFs = clone.querySelector("#fullscreen-menu");
+      if (cloneFs) {
+        cloneFs.classList.add("hidden");
+        cloneFs.classList.remove("flex");
+      }
+      const cloneModal = clone.querySelector("#case-modal");
+      if (cloneModal) {
+        cloneModal.classList.add("hidden");
+        cloneModal.classList.remove("flex");
+      }
+
+      const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const replacement = `const DEFAULT_SITE_DATA = ${JSON.stringify(exportData, null, 6)};`;
+      return fullHtml.replace(
+        /const DEFAULT_SITE_DATA = \{[\s\S]*?\n    \};/,
+        replacement
+      );
+    }
+
+    document.getElementById("cms-export-btn").addEventListener("click", () => {
+      syncCmsFields();
+      persistData();
+      renderAll();
+
+      const finalHtml = buildExportHtml();
+      const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+      const dlUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = dlUrl;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(dlUrl);
+      notify("Downloaded updated index.html!");
+    });
+
+    /* Direct GitHub REST API Uploader */
+    async function githubPutFile(repo, branch, token, filePath, base64Content, commitMsg) {
+      const apiUrl = `https://api.github.com/repos/${repo}/contents/${encodeURIComponent(filePath)}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      let existingSha = undefined;
+      const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+      if (checkRes.ok) {
+        const existing = await checkRes.json();
+        existingSha = existing.sha;
+      }
+
+      const body = {
+        message: commitMsg,
+        content: base64Content,
+        branch
+      };
+      if (existingSha) body.sha = existingSha;
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify(body)
+      });
+
+      if (!putRes.ok) {
+        const errData = await putRes.json().catch(() => ({}));
+        throw new Error(errData.message || `GitHub HTTP ${putRes.status}`);
+      }
+      return putRes.json();
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || "");
+          resolve(res.split(",")[1] || "");
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("cms-gh-push-btn").addEventListener("click", async () => {
+      const repo = document.getElementById("cms-gh-repo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$/, "");
+      const branch = document.getElementById("cms-gh-branch").value.trim() || "main";
+      const token = document.getElementById("cms-gh-token").value.trim();
+      const statusEl = document.getElementById("cms-gh-status");
+      const btn = document.getElementById("cms-gh-push-btn");
+
+      if (!token) {
+        statusEl.textContent = "Enter your GitHub token first.";
+        statusEl.className = "font-mono text-[11px] text-red-600";
+        return;
+      }
+
+      btn.disabled = true;
+      statusEl.textContent = "Uploading to GitHub...";
+      statusEl.className = "font-mono text-[11px] text-ink";
+
+      try {
+        syncCmsFields();
+        persistData();
+        renderAll();
+
+        // 1. If a local portrait file was selected, upload it first
+        if (window.__selectedPortraitFile) {
+          const imgB64 = await fileToBase64(window.__selectedPortraitFile);
+          await githubPutFile(
+            repo,
+            branch,
+            token,
+            window.__selectedPortraitFile.name,
+            imgB64,
+            `Upload portrait ${window.__selectedPortraitFile.name}`
+          );
+        }
+
+        // 2. Upload clean index.html
+        const finalHtml = buildExportHtml();
+        const htmlB64 = btoa(unescape(encodeURIComponent(finalHtml)));
+        await githubPutFile(repo, branch, token, "index.html", htmlB64, "Deploy portfolio website");
+
+        statusEl.innerHTML = `✓ Uploaded! <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener noreferrer" class="underline text-coral">View Repo ↗</a>`;
+        statusEl.className = "font-mono text-[11px] text-emerald-700 font-semibold";
+        notify("Pushed to GitHub successfully!");
+      } catch (err) {
+        statusEl.textContent = `Error: ${err.message}`;
+        statusEl.className = "font-mono text-[11px] text-red-600";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    /* Global ESC Listener */
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeCaseModal();
+        closeFsMenu();
+        closeCmsDrawer();
+      }
+    });
+
+    /* Scroll Reveal Observer */
+    function observeReveals() {
+      const els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("in-view"));
+        return;
+      }
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      els.forEach((el) => obs.observe(el));
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
